@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunity Details & AI Proposal — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">← Back to Opportunities</a>
+      <a href="/earning-copilot.html">Earning Copilot</a>
+      <a href="/student-dashboard.html">My Dashboard</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 40px 0 80px; max-width: 1040px;">
+    <!-- Job Header Card -->
+    <div class="card card-glow" style="padding: 36px; margin-bottom: 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:16px;">
+        <div>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+            <span id="jobCategoryBadge" class="badge badge-primary">Web Development</span>
+            <span id="jobDurationBadge" class="badge badge-cyan">⏱️ 3-5 days</span>
+            <span id="jobDifficultyBadge" class="badge badge-success">Beginner Friendly</span>
+          </div>
+          <h2 id="jobTitle" style="font-size:1.8rem; margin-bottom:8px;">Build a Responsive Landing Page</h2>
+          <div style="color:var(--text-muted); font-size:0.9rem;">
+            Posted by <span id="clientNameText" style="color:var(--white); font-weight:600;">Sarah Jenkins</span> (Verified Client)
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Fixed Budget</div>
+          <div id="jobBudgetText" style="font-size:2.2rem; font-weight:800; color:var(--cyan);">$150.00</div>
+          <span class="badge badge-success" style="font-weight:700;">96% SKILL MATCH</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div style="border-top:1px solid var(--border); padding-top:20px; margin-top:20px;">
+        <h4 style="margin-bottom:10px;">Job Description</h4>
+        <p id="jobDescriptionText" style="font-size:0.95rem; line-height:1.7; color:var(--text-gray);">
+          Loading job description...
+        </p>
+      </div>
+
+      <!-- Required Skills -->
+      <div style="margin-top:24px;">
+        <h4 style="margin-bottom:10px;">Required Skills</h4>
+        <div id="jobSkillsContainer" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Deliverables & Acceptance Criteria -->
+      <div class="grid-2" style="margin-top:24px; gap:20px;">
+        <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:18px;">
+          <h4 style="color:var(--cyan); margin-bottom:10px;">📋 Expected Deliverables</h4>
+          <ul id="deliverablesList" style="list-style:none; padding:0; font-size:0.88rem; color:var(--text-gray); display:flex; flex-direction:column; gap:8px;"></ul>
+        </div>
+
+        <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:18px;">
+          <h4 style="color:var(--violet); margin-bottom:10px;">🎯 Acceptance Criteria</h4>
+          <ul id="acceptanceList" style="list-style:none; padding:0; font-size:0.88rem; color:var(--text-gray); display:flex; flex-direction:column; gap:8px;"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Proposal Assistant Section -->
+    <div class="card card-glow" style="padding: 36px; border-color: rgba(79, 124, 255, 0.4);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+        <div>
+          <span class="badge badge-cyan" style="margin-bottom:6px;">AI PROPOSAL ASSISTANT</span>
+          <h3 style="font-size:1.5rem;">Draft Winning Proposal with AI</h3>
+          <p style="font-size:0.9rem; color:var(--text-gray); margin-top:4px;">
+            AI will analyze this job's criteria and highlight your exact matching skills.
+          </p>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <select id="proposalTone" class="form-select" style="width:160px; padding:8px 12px; font-size:0.88rem;">
+            <option value="professional" selected>Professional</option>
+            <option value="enthusiastic">Enthusiastic</option>
+            <option value="concise">Concise & Direct</option>
+          </select>
+          <button id="generateProposalBtn" onclick="generateAIProposal()" class="btn btn-primary">
+            <span>✨</span> Generate with AI
+          </button>
+        </div>
+      </div>
+
+      <form id="applicationForm" onsubmit="submitApplication(event)">
+        <div class="form-group">
+          <label class="form-label" for="proposalText">Your Proposal & Cover Letter</label>
+          <textarea id="proposalText" class="form-textarea" style="min-height:220px; font-size:0.92rem; line-height:1.7;" placeholder="Click 'Generate with AI' above or write your proposal here..." required></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="proposedBudget">Your Proposed Budget ($ USD)</label>
+            <input type="number" id="proposedBudget" class="form-input" value="150" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="proposedDuration">Estimated Delivery Timeline</label>
+            <input type="text" id="proposedDuration" class="form-input" value="3-4 days" required />
+          </div>
+        </div>
+
+        <button type="submit" id="submitAppBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:12px;">
+          <span>🚀</span> Submit Proposal to Client
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const jobId = urlParams.get('id') || 'job-001';
+    let currentJob = null;
+
+    async function loadJobDetails() {
+      try {
+        currentJob = await API.getJob(jobId);
+        renderJob(currentJob);
+      } catch (err) {
+        Toast.error('Failed to load job: ' + err.message);
+      }
+    }
+
+    function renderJob(job) {
+      document.getElementById('jobTitle').textContent = job.title;
+      document.getElementById('jobCategoryBadge').textContent = job.category || 'Web Development';
+      document.getElementById('jobDurationBadge').textContent = `⏱️ ${job.estimated_duration || '3-5 days'}`;
+      document.getElementById('jobBudgetText').textContent = `$${job.budget}`;
+      document.getElementById('jobDescriptionText').textContent = job.description;
+      document.getElementById('proposedBudget').value = job.budget;
+
+      // Required Skills
+      document.getElementById('jobSkillsContainer').innerHTML = (job.required_skills || []).map(s => `
+        <span class="skill-tag matched" style="font-size:0.85rem; padding:6px 12px;">${s}</span>
+      `).join('');
+
+      // Deliverables
+      document.getElementById('deliverablesList').innerHTML = (job.deliverables || [
+        'Complete responsive HTML/CSS/JS source code',
+        'Mobile navigation menu tested on iOS & Android',
+        'Validated contact form with error handling'
+      ]).map(d => `<li>• ${d}</li>`).join('');
+
+      // Acceptance Criteria
+      document.getElementById('acceptanceList').innerHTML = (job.acceptance_criteria || [
+        'Page loads under 2.5 seconds',
+        'Clean semantic HTML and commented CSS'
+      ]).map(c => `<li>✓ ${c}</li>`).join('');
+    }
+
+    async function generateAIProposal() {
+      const btn = document.getElementById('generateProposalBtn');
+      const tone = document.getElementById('proposalTone').value;
+      const textarea = document.getElementById('proposalText');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+      try {
+        const res = await API.generateProposal(jobId, tone);
+        const proposal = res.proposal || res.cover_letter || res;
+
+        let formattedText = typeof proposal === 'string' ? proposal : (proposal.cover_letter || JSON.stringify(proposal, null, 2));
+        textarea.value = formattedText;
+        Toast.success('AI Proposal drafted! You can review or edit before submitting.');
+      } catch (err) {
+        Toast.error('AI proposal generation error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨</span> Generate with AI';
+      }
+    }
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitAppBtn');
+      const proposal = document.getElementById('proposalText').value.trim();
+      const proposed_budget = parseFloat(document.getElementById('proposedBudget').value);
+      const estimated_duration = document.getElementById('proposedDuration').value;
+
+      if (!proposal) {
+        Toast.error('Please write or generate a proposal');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Submitting Application...';
+
+      try {
+        // Ensure student session
+        let user = API.getUser();
+        if (!user) {
+          await API.demoLogin('student');
+        }
+
+        await API.applyToJob(jobId, {
+          proposal,
+          proposed_budget,
+          estimated_duration
+        });
+
+        Toast.success('Application submitted successfully to client!');
+        setTimeout(() => {
+          window.location.href = '/student-dashboard.html';
+        }, 1200);
+      } catch (err) {
+        Toast.error(err.message || 'Failed to submit application');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🚀</span> Submit Proposal to Client';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadJobDetails();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body style="display:flex; flex-direction:column; min-height:100vh;">
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Opportunities</a>
+      <a href="/earning-copilot.html">Earning Copilot</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a href="/login.html" class="btn btn-outline btn-sm">Log In</a>
+    </div>
+  </nav>
+
+  <main style="flex:1; display:flex; align-items:center; justify-content:center; padding: 40px 20px;">
+    <div class="card card-glow" style="max-width: 520px; width:100%; padding: 36px;">
+      <div style="text-align:center; margin-bottom: 28px;">
+        <span style="font-size:2.4rem;">🚀</span>
+        <h2 style="font-size:1.8rem; margin: 8px 0 6px;">Create Your Account</h2>
+        <p style="font-size:0.95rem;">Join the AI-powered earning revolution</p>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <!-- Role selector -->
+        <div class="form-group">
+          <label class="form-label">I want to...</label>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+            <label id="roleStudentCard" style="display:flex; flex-direction:column; gap:4px; padding:14px; border-radius:var(--radius-md); border:2px solid var(--primary); background:rgba(79, 124, 255, 0.1); cursor:pointer; transition:var(--transition);">
+              <input type="radio" name="role" value="student" checked onchange="updateRoleSelection()" style="display:none;" />
+              <span style="font-size:1.3rem;">🎓</span>
+              <strong style="color:var(--white); font-size:0.95rem;">Earn Money</strong>
+              <small style="color:var(--text-gray); font-size:0.8rem;">Student / Beginner</small>
+            </label>
+
+            <label id="roleClientCard" style="display:flex; flex-direction:column; gap:4px; padding:14px; border-radius:var(--radius-md); border:2px solid var(--border); background:rgba(255, 255, 255, 0.03); cursor:pointer; transition:var(--transition);">
+              <input type="radio" name="role" value="client" onchange="updateRoleSelection()" style="display:none;" />
+              <span style="font-size:1.3rem;">💼</span>
+              <strong style="color:var(--white); font-size:0.95rem;">Hire Talent</strong>
+              <small style="color:var(--text-gray); font-size:0.8rem;">Client / Business</small>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="full_name">Full Name</label>
+            <input type="text" id="full_name" class="form-input" placeholder="e.g. Maya Chen" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input type="text" id="username" class="form-input" placeholder="e.g. mayachen" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="name@domain.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="At least 6 characters" minlength="6" required />
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:12px;">
+          Complete Registration
+        </button>
+      </form>
+
+      <p style="text-align:center; margin-top:24px; font-size:0.9rem;">
+        Already registered? <a href="/login.html" style="font-weight:600;">Sign in here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    function updateRoleSelection() {
+      const isStudent = document.querySelector('input[name="role"]:checked').value === 'student';
+      const studentCard = document.getElementById('roleStudentCard');
+      const clientCard = document.getElementById('roleClientCard');
+
+      if (isStudent) {
+        studentCard.style.borderColor = 'var(--primary)';
+        studentCard.style.background = 'rgba(79, 124, 255, 0.1)';
+        clientCard.style.borderColor = 'var(--border)';
+        clientCard.style.background = 'rgba(255, 255, 255, 0.03)';
+      } else {
+        clientCard.style.borderColor = 'var(--violet)';
+        clientCard.style.background = 'rgba(139, 92, 246, 0.1)';
+        studentCard.style.borderColor = 'var(--border)';
+        studentCard.style.background = 'rgba(255, 255, 255, 0.03)';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const full_name = document.getElementById('full_name').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('submitBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Creating account...';
+
+      try {
+        const res = await API.register({ email, password, full_name, username, role });
+        Toast.success('Account created successfully!');
+        
+        setTimeout(() => {
+          if (role === 'student') {
+            window.location.href = '/onboarding.html';
+          } else {
+            window.location.href = '/client-dashboard.html';
+          }
+        }, 500);
+      } catch (err) {
+        Toast.error(err.message || 'Registration failed');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Complete Registration';
+      }
+    }
+  </script>
+</body>
+</html>
+

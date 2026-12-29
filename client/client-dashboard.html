@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="badge badge-violet">CLIENT WORKSPACE</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Marketplace</a>
+      <a href="/student-dashboard.html" class="btn btn-outline btn-sm">Switch to Student View</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 40px 0 80px;">
+    <!-- Client Header -->
+    <div class="card card-glow" style="padding: 32px; margin-bottom: 32px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; gap:20px; align-items:center;">
+          <img id="clientAvatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" style="width:72px; height:72px; border-radius:var(--radius-full); border:3px solid var(--border-active); object-fit:cover;" alt="Avatar" />
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h2 id="clientName" style="font-size:1.6rem;">Sarah Jenkins</h2>
+              <span class="badge badge-primary">Verified Client</span>
+            </div>
+            <p id="clientBio" style="font-size:0.95rem; margin-top:4px; max-width:550px;">
+              Digital product manager hiring talented beginners for landing pages, design, and testing.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="openCreateJobModal()" class="btn btn-primary btn-lg">
+          <span>➕</span> Post New Micro-Job
+        </button>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="grid-4" style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Active Jobs</div>
+          <div style="font-size:1.6rem; font-weight:800; color:var(--white);">5 Open</div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Applications</div>
+          <div style="font-size:1.6rem; font-weight:800; color:var(--cyan);">3 Pending</div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">In-Progress Gigs</div>
+          <div style="font-size:1.6rem; font-weight:800; color:var(--violet);">1 Active</div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Total PayPal Paid</div>
+          <div style="font-size:1.6rem; font-weight:800; color:#FFC439;">$150.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Deliverables Waiting For Approval -->
+    <div class="card card-glow" style="padding: 28px; margin-bottom: 32px; border-color: rgba(34, 211, 238, 0.4);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: 20px;">
+        <div>
+          <span class="badge badge-warning">NEEDS YOUR REVIEW</span>
+          <h3 style="margin-top:6px;">Incoming Deliverable: Artisan Bakery Landing Page</h3>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span class="badge badge-success" style="font-size:0.95rem;">AI REVIEW SCORE: 92/100</span>
+          <span style="font-weight:800; color:var(--cyan); font-size:1.2rem;">$150.00</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(7, 17, 31, 0.7); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <strong style="color:var(--white); font-size:1.05rem;">Submitted by Alex Rivera (Student Earner)</strong>
+            <p style="font-size:0.88rem; color:var(--text-gray); margin-top:4px;">
+              "Completed the responsive artisan bakery landing page! Included responsive hamburger menu, Google Maps embed, and client-side contact validation. All assets compressed and tested."
+            </p>
+          </div>
+          <a href="https://github.com/alexrivera-demo" target="_blank" class="btn btn-outline btn-sm">
+            <span>🔗</span> View Submission Code
+          </a>
+        </div>
+
+        <!-- AI Acceptance Criteria Check -->
+        <div style="background:rgba(16, 185, 129, 0.08); border:1px solid rgba(16, 185, 129, 0.25); border-radius:var(--radius-sm); padding:14px; margin-top:14px;">
+          <strong style="color:var(--success); font-size:0.85rem; display:block; margin-bottom:6px;">
+            🤖 AI Deliverable Pre-Review Check:
+          </strong>
+          <ul style="list-style:none; padding:0; font-size:0.85rem; color:var(--text-gray); display:flex; flex-direction:column; gap:4px;">
+            <li>✓ Responsive layout works across mobile, tablet, and desktop</li>
+            <li>✓ Contact form validation correctly checks email formatting</li>
+            <li>✓ Page load speed verified under 2.5s threshold</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Approve & PayPal Pay -->
+      <div style="display:flex; justify-content:flex-end; gap:14px; flex-wrap:wrap;">
+        <button onclick="requestRevision()" class="btn btn-secondary">
+          Request Revision
+        </button>
+        <button onclick="triggerPayPalCheckout('job-001', 150)" class="btn btn-paypal btn-lg">
+          <span>💳</span> Approve & Pay $150 with PayPal Sandbox
+        </button>
+      </div>
+    </div>
+
+    <!-- Client Posted Jobs List -->
+    <div class="card" style="padding: 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+        <h3>My Posted Micro-Jobs</h3>
+        <button onclick="openCreateJobModal()" class="btn btn-primary btn-sm">+ Post Job</button>
+      </div>
+
+      <div id="clientJobsList" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Loaded via JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Job Modal -->
+  <div id="createJobModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Post a New Micro-Job</h3>
+        <button onclick="closeCreateJobModal()" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="createJobForm" onsubmit="handleCreateJob(event)">
+          <div class="form-group">
+            <label class="form-label" for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" class="form-input" placeholder="e.g. Build a Responsive Landing Page" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="jobCategory">Category</label>
+              <select id="jobCategory" class="form-select">
+                <option value="Web Development">Web Development</option>
+                <option value="Graphic Design">Graphic Design</option>
+                <option value="Content Writing">Content Writing</option>
+                <option value="Software Testing">Software Testing</option>
+                <option value="Data Entry">Data Entry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="jobBudget">Budget ($ USD)</label>
+              <input type="number" id="jobBudget" class="form-input" placeholder="100.00" min="10" step="5" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jobSkills">Required Skills (Comma-separated)</label>
+            <input type="text" id="jobSkills" class="form-input" placeholder="e.g. HTML, CSS, JavaScript" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jobDesc">Description</label>
+            <textarea id="jobDesc" class="form-textarea" placeholder="Detail what needs to be built or delivered..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="jobCriteria">Acceptance Criteria</label>
+            <textarea id="jobCriteria" class="form-textarea" placeholder="Specific criteria for AI & client approval..."></textarea>
+          </div>
+
+          <button type="submit" id="saveJobBtn" class="btn btn-primary" style="width:100%; margin-top:8px;">
+            Publish Micro-Job
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    async function initClientDashboard() {
+      // Auto-login as demo client if not logged in
+      let user = API.getUser();
+      if (!user || user.role !== 'client') {
+        await API.demoLogin('client');
+      }
+
+      loadClientJobs();
+    }
+
+    async function loadClientJobs() {
+      try {
+        const res = await API.getJobs();
+        const container = document.getElementById('clientJobsList');
+        const jobs = res.jobs || [];
+
+        container.innerHTML = jobs.map(job => `
+          <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:18px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+              <div>
+                <span class="badge badge-primary">${job.category || 'Gig'}</span>
+                <h4 style="margin-top:6px;">${job.title}</h4>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-success">Status: ${job.status}</span>
+                <div style="font-weight:800; color:var(--cyan); font-size:1.15rem; margin-top:4px;">$${job.budget}</div>
+              </div>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-gray); margin-bottom:12px;">${job.description}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:10px;">
+              <div style="display:flex; gap:6px;">
+                ${(job.required_skills || []).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+              </div>
+              <a href="/project-workspace.html?job_id=${job.id}" class="btn btn-secondary btn-sm">
+                Open Workspace →
+              </a>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error fetching jobs:', err);
+      }
+    }
+
+    function openCreateJobModal() {
+      document.getElementById('createJobModal').classList.add('active');
+    }
+
+    function closeCreateJobModal() {
+      document.getElementById('createJobModal').classList.remove('active');
+    }
+
+    async function handleCreateJob(e) {
+      e.preventDefault();
+      const title = document.getElementById('jobTitle').value.trim();
+      const category = document.getElementById('jobCategory').value;
+      const budget = parseFloat(document.getElementById('jobBudget').value);
+      const skills = document.getElementById('jobSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+      const description = document.getElementById('jobDesc').value.trim();
+      const criteria = document.getElementById('jobCriteria').value.split('\n').filter(Boolean);
+
+      try {
+        await API.createJob({
+          title,
+          category,
+          budget,
+          required_skills: skills,
+          description,
+          acceptance_criteria: criteria,
+          estimated_duration: '3-5 days',
+          difficulty: 'beginner'
+        });
+
+        Toast.success('Job published successfully!');
+        closeCreateJobModal();
+        loadClientJobs();
+      } catch (err) {
+        Toast.error('Failed to create job: ' + err.message);
+      }
+    }
+
+    async function triggerPayPalCheckout(jobId, amount) {
+      try {
+        Toast.info('Initiating PayPal Checkout order...');
+        const order = await API.createPayPalOrder(jobId);
+        
+        Toast.success(`PayPal Order created (${order.order_id || 'ID: PAYPAL-SANDBOX-DEMO'})`);
+        
+        // Simulate immediate capture for seamless hackathon live judge demo
+        setTimeout(async () => {
+          await API.capturePayPalOrder(order.order_id || 'demo-order', jobId);
+          Toast.success(`Payment of $${amount}.00 captured via PayPal Sandbox! Freelancer account credited.`);
+        }, 800);
+      } catch (err) {
+        Toast.error('PayPal Checkout error: ' + err.message);
+      }
+    }
+
+    function requestRevision() {
+      Toast.info('Revision requested: feedback sent to student earner.');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initClientDashboard();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill2Earn AI — Learn a Skill. Prove Your Talent. Start Earning.</title>
+  <meta name="description" content="AI-powered earning platform that transforms students' and beginners' skills into real income opportunities with intelligent job matching and secure PayPal payments." />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="brand-badge">BETA</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Opportunities</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#ai-features">AI Features</a>
+      <a href="/earning-copilot.html">Earning Copilot</a>
+    </div>
+    <div id="navUserSlot" class="nav-user">
+      <!-- Populated by auth.js -->
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header style="padding: 90px 0 60px; text-align: center; position: relative;">
+    <div class="container" style="max-width: 980px;">
+      <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:var(--radius-full); background:rgba(79, 124, 255, 0.1); border:1px solid rgba(79, 124, 255, 0.25); margin-bottom: 24px;">
+        <span class="badge badge-primary">NEW</span>
+        <span style="font-size:0.88rem; color:var(--text-main); font-weight:500;">AI Career Copilot + PayPal Sandbox Payments Live</span>
+      </div>
+
+      <h1 style="margin-bottom: 20px;">
+        Your Skills Are Worth <br />
+        <span class="text-gradient">More Than You Think.</span>
+      </h1>
+
+      <p style="font-size: 1.25rem; max-width: 720px; margin: 0 auto 36px; color: var(--text-gray);">
+        Meet your AI earning agent. Discover what you can do, get a step-by-step learning-to-earning roadmap, match with paid micro-jobs, and get paid directly to PayPal.
+      </p>
+
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 50px;">
+        <a href="/onboarding.html" class="btn btn-primary btn-lg">
+          <span>🚀</span> Start My Earning Journey
+        </a>
+        <a href="/opportunities.html" class="btn btn-secondary btn-lg">
+          <span>💼</span> Explore Opportunities
+        </a>
+        <button onclick="Auth.loginAsDemo('student')" class="btn btn-outline btn-lg" style="border-color:var(--cyan); color:var(--cyan);">
+          <span>⚡</span> Quick Demo Student
+        </button>
+      </div>
+
+      <!-- Trust Indicators -->
+      <div style="display:flex; justify-content:center; gap:36px; flex-wrap:wrap; color:var(--text-muted); font-size:0.9rem; font-weight:500;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:var(--success);">✓</span> AI-Powered Skill Assessment
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:var(--primary);">✓</span> Personalized Earning Roadmaps
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:var(--cyan);">✓</span> Beginner-Friendly Micro-Jobs
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:#FFC439;">✓</span> Transparent PayPal Checkout
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive AI Assessment Teaser Box -->
+  <section class="container" style="margin-bottom: 90px;">
+    <div class="card card-glow" style="padding: 36px; background: rgba(11, 18, 32, 0.95); border: 1px solid rgba(79, 124, 255, 0.25);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom: 24px;">
+        <div>
+          <span class="badge badge-cyan" style="margin-bottom:8px;">LIVE AI AGENT DEMO</span>
+          <h3 style="font-size:1.6rem; color:var(--white);">Try Instant AI Skill Assessment</h3>
+          <p style="color:var(--text-gray);">Enter skills you know (e.g. HTML, CSS, Canva, Writing, Excel) and see your estimated earning potential.</p>
+        </div>
+        <span style="font-size:2.5rem;">🧠</span>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 20px;">
+        <input type="text" id="demoSkillsInput" class="form-input" placeholder="Type skills, e.g. HTML, CSS, JavaScript, Excel, Figma..." value="HTML, CSS, JavaScript" style="flex:1; min-width:280px;" />
+        <button id="runInstantAssessmentBtn" class="btn btn-primary" onclick="runLandingAssessment()">
+          <span>Analyze with AI</span>
+        </button>
+      </div>
+
+      <!-- Live result container -->
+      <div id="instantResultBox" style="display:none; background:rgba(7, 17, 31, 0.8); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; margin-top:20px;">
+        <!-- Populated via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" style="padding: 80px 0; background: rgba(11, 18, 32, 0.5);">
+    <div class="container">
+      <div style="text-align:center; max-width:680px; margin: 0 auto 60px;">
+        <span class="badge badge-primary" style="margin-bottom:12px;">PROVEN WORKFLOW</span>
+        <h2>From Zero Experience to Paid Work in 6 Steps</h2>
+        <p style="margin-top:12px;">We don't just dump courses or jobs. Your AI Copilot actively guides every step from diagnosis to client payment.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">🔍</div>
+          <span style="color:var(--cyan); font-weight:700; font-size:0.85rem;">STEP 01</span>
+          <h4 style="margin: 8px 0 10px;">Discover Your Real Skills</h4>
+          <p>Our OpenRouter AI evaluates your current proficiency, projects, and strengths without demanding commercial experience.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">🗺️</div>
+          <span style="color:var(--primary); font-weight:700; font-size:0.85rem;">STEP 02</span>
+          <h4 style="margin: 8px 0 10px;">Build Your Earning Roadmap</h4>
+          <p>Get a personalized 3-phase action plan: fill minor skill gaps, craft portfolio proof pieces, and unlock ready-to-hire gigs.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">🎯</div>
+          <span style="color:var(--violet); font-weight:700; font-size:0.85rem;">STEP 03</span>
+          <h4 style="margin: 8px 0 10px;">Intelligent Job Matching</h4>
+          <p>View jobs with deterministic + AI match scores (0-100%) so you only apply to opportunities where you can realistically win.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">✍️</div>
+          <span style="color:var(--cyan); font-weight:700; font-size:0.85rem;">STEP 04</span>
+          <h4 style="margin: 8px 0 10px;">AI Proposal Assistant</h4>
+          <p>Never stare at a blank page. Generate tailored, persuasive proposals emphasizing your exact relevant strengths.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">🛡️</div>
+          <span style="color:var(--primary); font-weight:700; font-size:0.85rem;">STEP 05</span>
+          <h4 style="margin: 8px 0 10px;">AI Deliverable Pre-Review</h4>
+          <p>Submit work to our AI review engine first. It checks acceptance criteria so you can fix issues before the client ever sees them.</p>
+        </div>
+
+        <div class="card">
+          <div style="font-size:2rem; margin-bottom:16px;">💳</div>
+          <span style="color:#FFC439; font-weight:700; font-size:0.85rem;">STEP 06</span>
+          <h4 style="margin: 8px 0 10px;">Guaranteed PayPal Payout</h4>
+          <p>Upon client approval, payments execute smoothly via PayPal Sandbox. Your Skill Passport gains verified proof-of-work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core AI Features -->
+  <section id="ai-features" style="padding: 100px 0;">
+    <div class="container">
+      <div style="text-align:center; max-width:680px; margin: 0 auto 60px;">
+        <span class="badge badge-violet" style="margin-bottom:12px;">INTELLIGENT ARCHITECTURE</span>
+        <h2>Built with Real AI, Not Buzzwords</h2>
+        <p style="margin-top:12px;">Powered by OpenRouter API and structured agents designed for actionable outcomes.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-glow">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+            <span class="badge badge-cyan">AGENT 01</span>
+            <span style="font-size:1.8rem;">🤖</span>
+          </div>
+          <h3>Conversational Earning Copilot</h3>
+          <p style="margin:12px 0 20px;">An always-available career mentor. Ask: "I'm a sophomore knowing Java and SQL with ₹5,000 monthly goal—what should I build this weekend?" and receive actionable, structured blueprints.</p>
+          <a href="/earning-copilot.html" class="btn btn-outline btn-sm">Chat with Copilot →</a>
+        </div>
+
+        <div class="card card-glow">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+            <span class="badge badge-primary">PASSPORT 02</span>
+            <span style="font-size:1.8rem;">📜</span>
+          </div>
+          <h3>Verified Proof-of-Skill Passport</h3>
+          <p style="margin:12px 0 20px;">Ditch PDFs. Skill Passport transparently separates self-declared knowledge, AI-analyzed abilities, and verified accepted deliverables with client ratings.</p>
+          <a href="/skill-passport.html" class="btn btn-outline btn-sm">View Sample Passport →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Demo Jobs Teaser -->
+  <section style="padding: 80px 0; background: rgba(11, 18, 32, 0.4);">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:40px;">
+        <div>
+          <h2>Featured Opportunities</h2>
+          <p>Real-world micro-jobs with upfront budgets and clear deliverables.</p>
+        </div>
+        <a href="/opportunities.html" class="btn btn-primary">Browse All Jobs (5) →</a>
+      </div>
+
+      <div class="grid-3" id="homeJobsGrid">
+        <!-- Loaded dynamically via js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="padding: 90px 0;">
+    <div class="container" style="text-align:center;">
+      <div class="card card-glow" style="padding: 60px 30px; background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(7, 17, 31, 0.95) 100%); border-color: rgba(79, 124, 255, 0.3);">
+        <h2 style="font-size:2.5rem; margin-bottom:16px;">Ready to Start Earning with Your Skills?</h2>
+        <p style="max-width:580px; margin:0 auto 32px; font-size:1.1rem;">
+          Join thousands of students and beginners turning self-taught abilities into real income and verified reputation.
+        </p>
+        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <a href="/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+          <button onclick="Auth.loginAsDemo('student')" class="btn btn-secondary btn-lg">Explore Student Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--border); padding: 40px 0; color: var(--text-muted); font-size: 0.9rem;">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:1.3rem;">⚡</span>
+        <span style="font-weight:700; color:var(--white);">Skill2Earn AI</span>
+        <span>— Learn. Prove. Earn.</span>
+      </div>
+      <div>
+        <span>Built for Hackathon Demo • Powered by OpenRouter AI & PayPal Sandbox</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Load preview jobs
+    async function loadFeaturedJobs() {
+      try {
+        const res = await API.getJobs({ limit: 3 });
+        const grid = document.getElementById('homeJobsGrid');
+        if (!grid) return;
+        const jobs = res.jobs || [];
+
+        grid.innerHTML = jobs.map(job => `
+          <div class="card card-interactive" onclick="window.location.href='/job-details.html?id=${job.id}'">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <span class="badge badge-primary">${job.category || 'Freelancing'}</span>
+              <span style="font-weight:800; color:var(--cyan); font-size:1.1rem;">$${job.budget}</span>
+            </div>
+            <h4 style="margin-bottom:8px;">${job.title}</h4>
+            <p style="font-size:0.88rem; margin-bottom:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${job.description}</p>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px;">
+              ${(job.required_skills || []).slice(0, 3).map(s => `<span class="skill-tag">${s}</span>`).join('')}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:12px;">
+              <span>⏱️ ${job.estimated_duration || '3-5 days'}</span>
+              <span style="color:var(--primary); font-weight:600;">Apply with AI →</span>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading jobs:', err);
+      }
+    }
+
+    // Landing page live AI assessment
+    async function runLandingAssessment() {
+      const input = document.getElementById('demoSkillsInput');
+      const btn = document.getElementById('runInstantAssessmentBtn');
+      const box = document.getElementById('instantResultBox');
+      
+      const skills = input.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (skills.length === 0) {
+        Toast.error('Please enter at least one skill');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Analyzing...';
+      box.style.display = 'block';
+      box.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-gray);"><span class="spinner"></span> Connecting to OpenRouter AI Career Agent...</div>';
+
+      try {
+        const assessment = await API.assessSkillsPublic({
+          skills,
+          experience_level: 'beginner',
+          earning_goal: 500
+        });
+
+        const strengths = assessment.strengths || [];
+        const gaps = assessment.skill_gaps || [];
+        const strategy = assessment.earning_strategy || {};
+
+        box.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <span class="badge badge-success">✓ AI Assessment Complete</span>
+              <h4 style="margin-top:6px; color:var(--white);">Your Earning Potential: <span style="color:var(--cyan);">${strategy.monthly_earning_estimate || '$200 - $600/mo'}</span></h4>
+            </div>
+            <a href="/onboarding.html" class="btn btn-primary btn-sm">Save & Get Full Roadmap →</a>
+          </div>
+
+          <div class="grid-3" style="gap:16px;">
+            <div>
+              <h5 style="color:var(--cyan); margin-bottom:8px;">💪 Your Strengths</h5>
+              <ul style="list-style:none; padding:0; font-size:0.85rem; color:var(--text-gray);">
+                ${strengths.slice(0, 3).map(s => `<li style="margin-bottom:6px;">• <strong>${s.skill}</strong> (${s.earning_potential || 'High demand'})</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <h5 style="color:var(--violet); margin-bottom:8px;">📈 Next Skills to Unlock</h5>
+              <ul style="list-style:none; padding:0; font-size:0.85rem; color:var(--text-gray);">
+                ${gaps.slice(0, 3).map(g => `<li style="margin-bottom:6px;">• <strong>${g.skill}</strong> (~${g.estimated_learning_time || '2 weeks'})</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <h5 style="color:var(--success); margin-bottom:8px;">🎯 Immediate Gigs</h5>
+              <ul style="list-style:none; padding:0; font-size:0.85rem; color:var(--text-gray);">
+                ${(strategy.immediate_opportunities || ['Landing Page Development', 'Bug Testing']).slice(0, 3).map(o => `<li style="margin-bottom:6px;">• ${o}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `<div style="color:var(--danger);">Assessment failed: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Analyze with AI</span>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFeaturedJobs();
+    });
+  </script>
+</body>
+</html>

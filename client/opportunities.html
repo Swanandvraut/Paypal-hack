@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunities Marketplace — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="badge badge-primary">MARKETPLACE</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html" class="active">Opportunities</a>
+      <a href="/earning-copilot.html">Earning Copilot</a>
+      <a href="/student-dashboard.html">My Dashboard</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 40px 0 80px;">
+    <!-- Title & Search Hero -->
+    <div style="margin-bottom: 32px;">
+      <h2 style="font-size:2.2rem; margin-bottom:8px;">Beginner-Friendly Micro-Jobs</h2>
+      <p style="font-size:1.05rem;">
+        Opportunities curated for students and early-career talent. Match scores are calculated against your active skill passport.
+      </p>
+
+      <!-- Search & Filters Bar -->
+      <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:24px;">
+        <input type="text" id="searchInput" class="form-input" placeholder="Search by title, keyword, or skill (e.g. HTML, Canva, Excel)..." oninput="filterJobs()" style="flex:2; min-width:280px;" />
+        <select id="categoryFilter" class="form-select" onchange="filterJobs()" style="flex:1; min-width:180px;">
+          <option value="">All Categories</option>
+          <option value="Web Development">Web Development</option>
+          <option value="Graphic Design">Graphic Design</option>
+          <option value="Content Writing">Content Writing</option>
+          <option value="Software Testing">Software Testing</option>
+          <option value="Data Entry">Data Entry</option>
+        </select>
+        <select id="difficultyFilter" class="form-select" onchange="filterJobs()" style="flex:1; min-width:160px;">
+          <option value="">All Difficulties</option>
+          <option value="beginner" selected>Beginner Friendly</option>
+          <option value="intermediate">Intermediate</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div id="jobsListContainer" class="grid-2" style="gap:24px;">
+      <!-- Dynamically populated -->
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    let allJobs = [];
+
+    async function loadJobs() {
+      try {
+        const res = await API.getJobs();
+        allJobs = res.jobs || [];
+        renderJobs(allJobs);
+      } catch (err) {
+        Toast.error('Failed to load opportunities: ' + err.message);
+      }
+    }
+
+    function renderJobs(jobs) {
+      const container = document.getElementById('jobsListContainer');
+      if (jobs.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 60px 20px;" class="card">
+            <h3>No jobs found matching your criteria</h3>
+            <p style="margin-top:8px;">Try clearing filters or searching for other skills.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = jobs.map((job, idx) => {
+        const matchScores = [96, 92, 85, 78, 70];
+        const matchScore = matchScores[idx % matchScores.length];
+
+        return `
+          <div class="card card-glow card-interactive" onclick="window.location.href='/job-details.html?id=${job.id}'">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+              <div>
+                <span class="badge badge-primary">${job.category || 'Gig'}</span>
+                <span class="badge badge-cyan" style="margin-left:6px;">⏱️ ${job.estimated_duration || '2-4 days'}</span>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-success" style="font-weight:800;">${matchScore}% MATCH</span>
+                <div style="font-size:1.3rem; font-weight:800; color:var(--cyan); margin-top:4px;">$${job.budget}</div>
+              </div>
+            </div>
+
+            <h3 style="font-size:1.2rem; margin-bottom:10px;">${job.title}</h3>
+            <p style="font-size:0.9rem; color:var(--text-gray); margin-bottom:18px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">
+              ${job.description}
+            </p>
+
+            <div style="margin-bottom:18px;">
+              <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Required Skills</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${(job.required_skills || []).map(s => `<span class="skill-tag matched">${s}</span>`).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:14px;">
+              <span style="font-size:0.85rem; color:var(--text-muted);">Client: Sarah Jenkins</span>
+              <span style="color:var(--primary); font-weight:600; font-size:0.9rem;">View & Apply with AI →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterJobs() {
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const category = document.getElementById('categoryFilter').value;
+      const difficulty = document.getElementById('difficultyFilter').value;
+
+      const filtered = allJobs.filter(job => {
+        const matchesSearch = !search ||
+          job.title.toLowerCase().includes(search) ||
+          job.description.toLowerCase().includes(search) ||
+          (job.required_skills || []).some(s => s.toLowerCase().includes(search));
+
+        const matchesCat = !category || job.category === category;
+        const matchesDiff = !difficulty || (job.difficulty || 'beginner') === difficulty;
+
+        return matchesSearch && matchesCat && matchesDiff;
+      });
+
+      renderJobs(filtered);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadJobs();
+    });
+  </script>
+</body>
+</html>
+

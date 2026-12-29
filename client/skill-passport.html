@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Passport — Alex Rivera — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="badge badge-cyan">SKILL PASSPORT</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Opportunities</a>
+      <a href="/student-dashboard.html">My Dashboard</a>
+      <a href="/earning-copilot.html">AI Copilot</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 40px 0 80px; max-width: 980px;">
+    <!-- Passport Card Header -->
+    <div class="card card-glow" style="padding: 36px; margin-bottom: 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; gap:24px; align-items:center;">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" style="width:84px; height:84px; border-radius:var(--radius-full); border:3px solid var(--cyan); object-fit:cover;" alt="Alex Rivera" />
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h2 style="font-size:1.8rem;">Alex Rivera</h2>
+              <span class="badge badge-cyan">PASSPORT VERIFIED</span>
+            </div>
+            <p style="font-size:0.95rem; color:var(--text-gray); margin-top:4px;">
+              Frontend Web Developer • Computer Science Sophomore • Austin, TX
+            </p>
+            <div style="display:flex; gap:12px; margin-top:12px;">
+              <a href="https://github.com/alexrivera-demo" target="_blank" style="font-size:0.85rem; color:var(--cyan);">
+                <span>💻</span> github.com/alexrivera-demo
+              </a>
+              <span style="color:var(--border);">|</span>
+              <a href="https://alex-rivera-portfolio.example.com" target="_blank" style="font-size:0.85rem; color:var(--primary);">
+                <span>🌐</span> Live Portfolio
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="copyShareUrl()" class="btn btn-primary">
+          <span>📋</span> Share Public Passport
+        </button>
+      </div>
+
+      <!-- Verified Metric Badges -->
+      <div class="grid-4" style="margin-top:28px; padding-top:24px; border-top:1px solid var(--border);">
+        <div style="background:rgba(255,255,255,0.02); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border);">
+          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">AI Readiness</div>
+          <div style="font-size:1.4rem; font-weight:800; color:var(--primary); margin-top:4px;">88 / 100</div>
+          <small style="color:var(--text-gray);">Assessed Level: Emerging</small>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border);">
+          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Projects Completed</div>
+          <div style="font-size:1.4rem; font-weight:800; color:var(--success); margin-top:4px;">1 Verified</div>
+          <small style="color:var(--text-gray);">100% on-time delivery</small>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border);">
+          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">Client Rating</div>
+          <div style="font-size:1.4rem; font-weight:800; color:#FFC439; margin-top:4px;">5.0 ★★★★★</div>
+          <small style="color:var(--text-gray);">1 Client Review</small>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.02); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border);">
+          <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase;">PayPal Payout</div>
+          <div style="font-size:1.4rem; font-weight:800; color:var(--cyan); margin-top:4px;">$150.00</div>
+          <small style="color:var(--success);">● Sandbox Settled</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Skill Categories (Transparent Breakdown) -->
+    <div class="card" style="padding: 32px; margin-bottom: 28px;">
+      <h3 style="margin-bottom: 18px;">Transparent Proof of Skills</h3>
+      <p style="font-size:0.9rem; color:var(--text-gray); margin-bottom:24px;">
+        Unlike traditional resumes, Skill2Earn AI categorizes skills by their actual verification source:
+      </p>
+
+      <div class="grid-3" style="gap:20px;">
+        <!-- Demonstrated via Deliverables -->
+        <div style="background:rgba(16, 185, 129, 0.05); border:1px solid rgba(16, 185, 129, 0.3); border-radius:var(--radius-md); padding:20px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            <span style="color:var(--success); font-size:1.2rem;">✓</span>
+            <strong style="color:var(--white);">Demonstrated in Work</strong>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-gray); margin-bottom:14px;">Skills proven through approved client projects:</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span class="skill-tag matched" style="display:inline-block;">Responsive Design (Bakery Landing Page)</span>
+            <span class="skill-tag matched" style="display:inline-block;">HTML5 & Semantic Markup</span>
+            <span class="skill-tag matched" style="display:inline-block;">CSS3 Flexbox & Grid</span>
+          </div>
+        </div>
+
+        <!-- AI-Assessed Skills -->
+        <div style="background:rgba(79, 124, 255, 0.05); border:1px solid rgba(79, 124, 255, 0.3); border-radius:var(--radius-md); padding:20px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            <span style="color:var(--primary); font-size:1.2rem;">🧠</span>
+            <strong style="color:var(--white);">AI-Assessed Skills</strong>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-gray); margin-bottom:14px;">Evaluated via code review and AI assessment:</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span class="skill-tag" style="display:inline-block; border-color:var(--primary);">JavaScript DOM & Events (Proficient)</span>
+            <span class="skill-tag" style="display:inline-block; border-color:var(--primary);">Git Version Control (Intermediate)</span>
+            <span class="skill-tag" style="display:inline-block; border-color:var(--primary);">Mobile-First UI (High Confidence)</span>
+          </div>
+        </div>
+
+        <!-- Self-Declared Skills -->
+        <div style="background:rgba(255, 255, 255, 0.02); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+            <span style="color:var(--text-muted); font-size:1.2rem;">📝</span>
+            <strong style="color:var(--white);">Self-Declared Skills</strong>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-gray); margin-bottom:14px;">Reported by student during onboarding:</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <span class="skill-tag">Basic SQL Queries</span>
+            <span class="skill-tag">Java OOP Fundamentals</span>
+            <span class="skill-tag">Canva Graphic Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Work & Client Feedback History -->
+    <div class="card" style="padding: 32px;">
+      <h3 style="margin-bottom: 20px;">Verified Project History</h3>
+
+      <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h4 style="color:var(--white); font-size:1.1rem;">Build a Responsive Landing Page</h4>
+              <span class="badge badge-success">COMPLETED & PAID</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+              Client: Sarah Jenkins • Approved via AI Pre-Review (92/100)
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800; color:var(--cyan); font-size:1.2rem;">$150.00 USD</div>
+            <small style="color:var(--success);">PayPal Sandbox Payout</small>
+          </div>
+        </div>
+
+        <!-- Client Review Quote -->
+        <div style="background:rgba(255,255,255,0.03); border-left:3px solid var(--primary); padding:12px 16px; border-radius:var(--radius-sm); margin-top:12px;">
+          <div style="color:#FFC439; font-size:0.9rem; margin-bottom:4px;">★★★★★ (5.0 / 5.0)</div>
+          <p style="font-size:0.88rem; color:var(--text-main); font-style:italic;">
+            "Alex delivered exceptional work on our bakery landing page. The layout was responsive on every phone we tested, the code was cleanly documented, and delivery was 1 day ahead of schedule. Highly recommended beginner freelancer!"
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    function copyShareUrl() {
+      navigator.clipboard.writeText(window.location.href);
+      Toast.success('Public Skill Passport URL copied to clipboard!');
+    }
+  </script>
+</body>
+</html>
+

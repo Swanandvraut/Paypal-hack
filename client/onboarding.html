@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Skill Assessment & Onboarding — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="badge badge-primary">AI ONBOARDING</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Opportunities</a>
+      <a href="/earning-copilot.html">Earning Copilot</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 50px 0 90px; max-width: 920px;">
+    <!-- Step Indicator -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 36px;">
+      <div>
+        <h2 style="margin-bottom:6px;">Personalized AI Skill Assessment</h2>
+        <p>Tell your AI Earning Copilot what you know. We'll map your quickest path to income.</p>
+      </div>
+      <div id="stepBadge" class="badge badge-cyan" style="font-size:0.9rem; padding:6px 14px;">STEP 1 OF 2</div>
+    </div>
+
+    <!-- Step 1: Input Form -->
+    <div id="onboardingFormCard" class="card card-glow" style="padding: 36px;">
+      <form id="assessmentForm" onsubmit="runAssessment(event)">
+        <!-- Skills Input -->
+        <div class="form-group">
+          <label class="form-label" for="skillsInput">
+            What skills, tools, or technologies do you have some familiarity with?
+          </label>
+          <input type="text" id="skillsInput" class="form-input" placeholder="e.g. HTML, CSS, JavaScript, Python, Canva, Copywriting, Excel..." value="HTML, CSS, JavaScript, Git, Basic SQL" required />
+          <small style="color:var(--text-muted); display:block; margin-top:6px;">
+            Tip: Separate skills with commas. Even beginners with 1-2 skills can start earning!
+          </small>
+        </div>
+
+        <div class="grid-2">
+          <!-- Experience Level -->
+          <div class="form-group">
+            <label class="form-label" for="experience_level">Current Experience Level</label>
+            <select id="experience_level" class="form-select">
+              <option value="beginner" selected>Beginner (Student / Self-Taught)</option>
+              <option value="intermediate">Intermediate (Built personal projects)</option>
+              <option value="advanced">Advanced (Experienced hobbyist / Intern)</option>
+            </select>
+          </div>
+
+          <!-- Weekly Availability -->
+          <div class="form-group">
+            <label class="form-label" for="weekly_availability">Weekly Availability (Hours)</label>
+            <input type="number" id="weekly_availability" class="form-input" min="1" max="60" value="15" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Earning Goal -->
+          <div class="form-group">
+            <label class="form-label" for="earning_goal">Monthly Earning Goal ($ USD)</label>
+            <input type="number" id="earning_goal" class="form-input" min="10" max="5000" value="500" />
+          </div>
+
+          <!-- Preferred Category -->
+          <div class="form-group">
+            <label class="form-label" for="preferred_category">Preferred Category</label>
+            <select id="preferred_category" class="form-select">
+              <option value="Web Development" selected>Web Development</option>
+              <option value="Graphic Design">Graphic Design & UI/UX</option>
+              <option value="Content Writing">Content Writing & Copywriting</option>
+              <option value="Software Testing">QA & Software Testing</option>
+              <option value="Data Entry">Data Entry & Spreadsheets</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Links (Optional) -->
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="github_url">GitHub Profile (Optional)</label>
+            <input type="url" id="github_url" class="form-input" placeholder="https://github.com/yourusername" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="portfolio_url">Portfolio Link (Optional)</label>
+            <input type="url" id="portfolio_url" class="form-input" placeholder="https://yourportfolio.example.com" />
+          </div>
+        </div>
+
+        <!-- Bio / Interests -->
+        <div class="form-group">
+          <label class="form-label" for="bio">Short Bio & Background</label>
+          <textarea id="bio" class="form-textarea" placeholder="e.g. 2nd-year computer science student interested in building web pages and landing paid micro-tasks to pay tuition.">2nd year student with a passion for web development and clean design. Looking to earn my first income freelancing.</textarea>
+        </div>
+
+        <button type="submit" id="submitAssessmentBtn" class="btn btn-primary btn-lg" style="width:100%; margin-top:12px;">
+          <span>🧠</span> Generate My AI Skill Analysis & Roadmap
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 2: Assessment Results Display -->
+    <div id="assessmentResultsView" style="display:none;">
+      <!-- Top Summary Card -->
+      <div class="card card-glow" style="padding:32px; margin-bottom:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+          <div>
+            <span class="badge badge-success" style="margin-bottom:8px;">✓ ASSESSMENT COMPLETE</span>
+            <h3 style="font-size:1.8rem;">Your Skill & Earning Profile</h3>
+            <p id="assessmentSummaryText" style="color:var(--text-gray); margin-top:6px;">
+              Analyzing strengths and market opportunities...
+            </p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.85rem; color:var(--text-muted);">Estimated Earning Potential</div>
+            <div id="monthlyEstimateText" style="font-size:1.8rem; font-weight:800; color:var(--cyan);">$300 - $600 / mo</div>
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="grid-3" style="margin-bottom:28px;">
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Readiness Score</div>
+            <div id="readinessScore" style="font-size:1.8rem; font-weight:800; color:var(--primary); margin:6px 0;">78 / 100</div>
+            <span id="readinessLevel" class="badge badge-primary">Ready for Micro-Jobs</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Top Category</div>
+            <div id="topCategory" style="font-size:1.3rem; font-weight:700; color:var(--white); margin:8px 0;">Web Development</div>
+            <span class="badge badge-cyan">High Demand</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Recommended Next Step</div>
+            <div id="nextStepText" style="font-size:1.05rem; font-weight:700; color:var(--violet); margin:8px 0;">Build 1 Proof Page</div>
+            <span class="badge badge-violet">High Impact</span>
+          </div>
+        </div>
+
+        <!-- 3-Column Detailed Analysis -->
+        <div class="grid-3" style="gap:20px;">
+          <!-- Strengths -->
+          <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+            <h4 style="color:var(--success); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+              <span>💪</span> Market Strengths
+            </h4>
+            <div id="strengthsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- Skill Gaps -->
+          <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+            <h4 style="color:var(--violet); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+              <span>📈</span> Gaps to Bridge
+            </h4>
+            <div id="skillGapsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- Immediate Opportunities -->
+          <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px;">
+            <h4 style="color:var(--cyan); margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+              <span>🎯</span> Immediate Gigs
+            </h4>
+            <div id="opportunitiesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Navigation -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <button onclick="resetAssessmentForm()" class="btn btn-secondary">
+          ← Re-run Assessment
+        </button>
+        <div style="display:flex; gap:12px;">
+          <a href="/student-dashboard.html" class="btn btn-primary btn-lg">
+            Save & Enter Student Dashboard →
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    async function runAssessment(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitAssessmentBtn');
+      const skillsRaw = document.getElementById('skillsInput').value;
+      const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const experience_level = document.getElementById('experience_level').value;
+      const weekly_availability = parseInt(document.getElementById('weekly_availability').value) || 15;
+      const earning_goal = parseFloat(document.getElementById('earning_goal').value) || 500;
+      const preferred_category = document.getElementById('preferred_category').value;
+      const bio = document.getElementById('bio').value;
+      const github_url = document.getElementById('github_url').value;
+      const portfolio_url = document.getElementById('portfolio_url').value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> AI Earning Agent is Analyzing Your Profile...';
+
+      try {
+        // Update user profile first if logged in
+        let user = API.getUser();
+        if (!user) {
+          // If not logged in, auto-log in as demo student so state persists!
+          await API.demoLogin('student');
+          user = API.getUser();
+        }
+
+        // Save profile data
+        await API.updateProfile({
+          skills,
+          experience_level,
+          weekly_availability,
+          earning_goal,
+          bio,
+          github_url,
+          portfolio_url,
+          preferred_categories: [preferred_category]
+        });
+
+        // Run real AI assessment via OpenRouter
+        const result = await API.assessSkills({
+          skills,
+          experience_level,
+          weekly_availability,
+          earning_goal,
+          preferred_categories: [preferred_category]
+        });
+
+        const assessment = result.assessment || result;
+        renderResults(assessment);
+        Toast.success('AI Skill Assessment Generated!');
+      } catch (err) {
+        Toast.error('Assessment error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🧠</span> Generate My AI Skill Analysis & Roadmap';
+      }
+    }
+
+    function renderResults(assessment) {
+      document.getElementById('onboardingFormCard').style.display = 'none';
+      document.getElementById('assessmentResultsView').style.display = 'block';
+      document.getElementById('stepBadge').textContent = 'STEP 2 OF 2';
+
+      const data = assessment.assessment_data || {};
+      const strategy = assessment.earning_strategy || {};
+
+      document.getElementById('assessmentSummaryText').textContent = data.summary || 'Based on your skills, you have a solid foundation to start bidding on entry-level projects.';
+      document.getElementById('monthlyEstimateText').textContent = strategy.monthly_earning_estimate || '$300 - $600 / mo';
+      document.getElementById('readinessScore').textContent = `${data.overall_score || 75} / 100`;
+
+      // Strengths
+      const strengthsList = document.getElementById('strengthsList');
+      strengthsList.innerHTML = (assessment.strengths || []).map(s => `
+        <div style="border-left: 3px solid var(--success); padding-left: 8px;">
+          <strong style="color:var(--white); font-size:0.9rem;">${s.skill}</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">${s.level || 'Good'} • ${s.earning_potential || 'In demand'}</div>
+        </div>
+      `).join('') || '<div style="color:var(--text-muted);">No specific strengths identified yet.</div>';
+
+      // Gaps
+      const skillGapsList = document.getElementById('skillGapsList');
+      skillGapsList.innerHTML = (assessment.skill_gaps || []).map(g => `
+        <div style="border-left: 3px solid var(--violet); padding-left: 8px;">
+          <strong style="color:var(--white); font-size:0.9rem;">${g.skill}</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Priority: ${g.priority || 'medium'} (~${g.estimated_learning_time || '2 wks'})</div>
+        </div>
+      `).join('') || '<div style="color:var(--text-muted);">No critical skill gaps found!</div>';
+
+      // Opportunities
+      const opportunitiesList = document.getElementById('opportunitiesList');
+      opportunitiesList.innerHTML = (strategy.immediate_opportunities || ['Landing Page Creation', 'Bug Hunting']).map(o => `
+        <div style="border-left: 3px solid var(--cyan); padding-left: 8px;">
+          <strong style="color:var(--white); font-size:0.9rem;">${o}</strong>
+          <div style="font-size:0.8rem; color:var(--cyan);">$40 - $150 typical gig</div>
+        </div>
+      `).join('');
+    }
+
+    function resetAssessmentForm() {
+      document.getElementById('assessmentResultsView').style.display = 'none';
+      document.getElementById('onboardingFormCard').style.display = 'block';
+      document.getElementById('stepBadge').textContent = 'STEP 1 OF 2';
+    }
+  </script>
+</body>
+</html>
+

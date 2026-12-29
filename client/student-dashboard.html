@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Earning Dashboard — Skill2Earn AI</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='/'">
+      <span style="font-size:1.6rem;">⚡</span>
+      <span>Skill2Earn<span style="color:var(--cyan);">.AI</span></span>
+      <span class="badge badge-primary">STUDENT WORKSPACE</span>
+    </div>
+    <div class="nav-links">
+      <a href="/opportunities.html">Marketplace</a>
+      <a href="/earning-copilot.html">AI Copilot</a>
+      <a href="/skill-passport.html">My Skill Passport</a>
+    </div>
+    <div id="navUserSlot" class="nav-user"></div>
+  </nav>
+
+  <main class="container" style="padding: 40px 0 80px;">
+    <!-- Welcome Header & Stats Banner -->
+    <div class="card card-glow" style="padding: 32px; margin-bottom: 32px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px;">
+        <div style="display:flex; gap:20px; align-items:center;">
+          <img id="studentAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150" style="width:72px; height:72px; border-radius:var(--radius-full); border:3px solid var(--border-active); object-fit:cover;" alt="Avatar" />
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h2 id="studentName" style="font-size:1.6rem;">Alex Rivera</h2>
+              <span class="badge badge-success">Active Earner</span>
+            </div>
+            <p id="studentBio" style="font-size:0.95rem; margin-top:4px; max-width:550px;">
+              Computer Science student building modern responsive websites and digital solutions.
+            </p>
+            <div id="skillsBadgesList" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px; align-items:center;">
+          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 20px; text-align:right;">
+            <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">PayPal Earnings</div>
+            <div id="earningsDisplay" style="font-size:1.8rem; font-weight:800; color:var(--cyan);">$150.00</div>
+            <div style="font-size:0.75rem; color:var(--success);">● Sandbox Verified</div>
+          </div>
+          <a href="/skill-passport.html" class="btn btn-outline" style="border-color:var(--cyan); color:var(--cyan);">
+            <span>📜</span> Skill Passport
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Dashboard Grid -->
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 28px;">
+      <!-- Left Column: Roadmaps & Opportunities -->
+      <div>
+        <!-- Learning-to-Earning Roadmap Card -->
+        <div class="card" style="padding: 28px; margin-bottom: 28px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:6px;">LEARNING-TO-EARNING ROADMAP</span>
+              <h3>Personalized Action Plan</h3>
+            </div>
+            <span id="roadmapProgressPercent" class="badge badge-cyan" style="font-size:0.9rem;">66% Completed</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div style="width:100%; height:8px; background:rgba(255,255,255,0.08); border-radius:var(--radius-full); margin-bottom: 24px; overflow:hidden;">
+            <div id="roadmapProgressBar" style="width:66%; height:100%; background:linear-gradient(90deg, var(--primary), var(--cyan)); border-radius:var(--radius-full); transition: width 0.3s ease;"></div>
+          </div>
+
+          <!-- Roadmap Steps Container -->
+          <div id="roadmapStepsList" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- Phase 1 -->
+            <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="color:var(--white);">Phase 1 — Strengthen Foundational Skills</strong>
+                <span class="badge badge-success">Completed</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:10px;">Master CSS Grid, Flexbox, and mobile-first layouts.</p>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-gray); cursor:pointer;">
+                <input type="checkbox" checked disabled /> Complete responsive landing page practice project
+              </label>
+            </div>
+
+            <!-- Phase 2 -->
+            <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="color:var(--white);">Phase 2 — Build Proof-of-Work Portfolio</strong>
+                <span class="badge badge-primary">In Progress</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:10px;">Deploy live interactive projects on GitHub and link to Skill Passport.</p>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-gray); cursor:pointer; margin-bottom:6px;">
+                <input type="checkbox" checked onchange="toggleRoadmapTask(this)" /> Publish personal portfolio with GitHub link
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-gray); cursor:pointer;">
+                <input type="checkbox" onchange="toggleRoadmapTask(this)" /> Build 1 clean commercial sample landing page
+              </label>
+            </div>
+
+            <!-- Phase 3 -->
+            <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="color:var(--white);">Phase 3 — Land First Paid Client & PayPal Payout</strong>
+                <span class="badge badge-warning">Next Up</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:10px;">Apply to matched beginner gigs using AI proposal assistant.</p>
+              <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-gray); cursor:pointer;">
+                <input type="checkbox" onchange="toggleRoadmapTask(this)" /> Submit proposal for artisan bakery gig ($150)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matched Micro-Jobs Section -->
+        <div class="card" style="padding: 28px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+            <div>
+              <span class="badge badge-cyan" style="margin-bottom:6px;">AI MATCH ENGINE</span>
+              <h3>Matched Opportunities For You</h3>
+            </div>
+            <a href="/opportunities.html" class="btn btn-outline btn-sm">View All Jobs →</a>
+          </div>
+
+          <div id="matchedJobsContainer" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: AI Copilot Quick Launcher & Active Projects -->
+      <div>
+        <!-- AI Copilot Card -->
+        <div class="card card-glow" style="padding: 24px; margin-bottom: 28px; border-color: rgba(139, 92, 246, 0.3);">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom: 16px;">
+            <span style="font-size:2rem;">🤖</span>
+            <div>
+              <h4 style="color:var(--white);">Earning Copilot</h4>
+              <small style="color:var(--cyan);">Always Available AI Mentor</small>
+            </div>
+          </div>
+
+          <p style="font-size:0.88rem; color:var(--text-gray); margin-bottom:16px;">
+            Ask anything: portfolio ideas, proposal reviews, client communication, or learning resources.
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom: 16px;">
+            <button onclick="askCopilot('What portfolio project should I build next to earn $150?')" class="btn btn-secondary btn-sm" style="text-align:left; justify-content:flex-start; font-size:0.82rem;">
+              💬 "What should I build next to earn $150?"
+            </button>
+            <button onclick="askCopilot('How do I negotiate my first client proposal professionally?')" class="btn btn-secondary btn-sm" style="text-align:left; justify-content:flex-start; font-size:0.82rem;">
+              💬 "How to negotiate client proposals?"
+            </button>
+          </div>
+
+          <a href="/earning-copilot.html" class="btn btn-violet" style="width:100%;">
+            Open Full Copilot Chat →
+          </a>
+        </div>
+
+        <!-- Active Projects & Deliverables Status -->
+        <div class="card" style="padding: 24px;">
+          <h4 style="margin-bottom: 16px;">Active Tasks & Projects</h4>
+          
+          <div id="activeProjectsContainer" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:14px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span class="badge badge-primary">In Progress</span>
+                <span style="font-weight:700; color:var(--cyan);">$150.00</span>
+              </div>
+              <strong style="font-size:0.9rem; color:var(--white);">Responsive Bakery Landing Page</strong>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin:4px 0 10px;">Client: Sarah Jenkins</div>
+              <a href="/project-workspace.html?job_id=job-001" class="btn btn-primary btn-sm" style="width:100%;">
+                Open Project Workspace →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    async function initDashboard() {
+      // Auto-login as student if not logged in
+      let user = API.getUser();
+      if (!user) {
+        await API.demoLogin('student');
+        user = API.getUser();
+      }
+
+      // Load profile info
+      try {
+        const profile = await API.getProfile();
+        if (profile) {
+          document.getElementById('studentName').textContent = profile.full_name || 'Alex Rivera';
+          document.getElementById('studentBio').textContent = profile.bio || 'Computer Science student and web developer.';
+          if (profile.avatar_url) document.getElementById('studentAvatar').src = profile.avatar_url;
+
+          const skills = profile.skills || ['HTML', 'CSS', 'JavaScript', 'Responsive Design'];
+          document.getElementById('skillsBadgesList').innerHTML = skills.map(s => `
+            <span class="skill-tag matched">${s}</span>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Error fetching profile:', err);
+      }
+
+      // Load matched jobs
+      loadMatchedJobs();
+    }
+
+    async function loadMatchedJobs() {
+      try {
+        const res = await API.getJobs();
+        const container = document.getElementById('matchedJobsContainer');
+        const jobs = res.jobs || [];
+
+        container.innerHTML = jobs.slice(0, 3).map((job, idx) => {
+          const matchScores = [96, 88, 82];
+          const score = matchScores[idx] || 75;
+
+          return `
+            <div style="background:rgba(7, 17, 31, 0.6); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px; transition:var(--transition);" onmouseover="this.style.borderColor='var(--border-active)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                <div>
+                  <span class="badge badge-primary">${job.category || 'Web Development'}</span>
+                  <h4 style="margin-top:6px; font-size:1.05rem;">${job.title}</h4>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge badge-success" style="font-weight:800;">${score}% MATCH</span>
+                  <div style="font-weight:800; color:var(--cyan); font-size:1.1rem; margin-top:4px;">$${job.budget}</div>
+                </div>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:12px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${job.description}</p>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; gap:6px;">
+                  ${(job.required_skills || []).slice(0, 2).map(s => `<span class="skill-tag matched">${s}</span>`).join('')}
+                </div>
+                <a href="/job-details.html?id=${job.id}" class="btn btn-primary btn-sm">
+                  Apply with AI →
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Error loading matched jobs:', err);
+      }
+    }
+
+    function toggleRoadmapTask(checkbox) {
+      const allCheckboxes = document.querySelectorAll('#roadmapStepsList input[type="checkbox"]');
+      const checked = document.querySelectorAll('#roadmapStepsList input[type="checkbox"]:checked');
+      const percent = Math.round((checked.length / allCheckboxes.length) * 100);
+
+      document.getElementById('roadmapProgressBar').style.width = `${percent}%`;
+      document.getElementById('roadmapProgressPercent').textContent = `${percent}% Completed`;
+      Toast.success(`Roadmap updated: ${percent}% completed!`);
+    }
+
+    function askCopilot(question) {
+      sessionStorage.setItem('copilot_prefill', question);
+      window.location.href = '/earning-copilot.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDashboard();
+    });
+  </script>
+</body>
+</html>
+
